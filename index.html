@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voz — Transcrição inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="topbar" aria-label="Navegação principal">
+        <a class="brand" href="#top" aria-label="Voz, início"><span class="brand-mark">v</span>oz</a>
+        <div class="nav-status"><i></i> Whisper AI · local</div>
+        <a class="about-link" href="#como-funciona">Como funciona <span>↗</span></a>
+      </nav>
+
+      <section class="hero" id="top">
+        <p class="eyebrow">TRANSCRIÇÃO DE ÁUDIO</p>
+        <h1>Suas palavras,<br /><em>em texto.</em></h1>
+        <p class="hero-copy">Transforme entrevistas, reuniões e ideias gravadas em transcrições claras — direto no seu computador.</p>
+      </section>
+
+      <section class="workspace" aria-label="Área de transcrição">
+        <div class="workspace-head">
+          <div><span class="step-number">01</span><span class="step-label">Adicionar arquivo</span></div>
+          <p>MP3, WAV, M4A ou vídeo · até 2 GB</p>
+        </div>
+        <label class="dropzone" id="dropzone" for="file-input">
+          <input id="file-input" type="file" accept="audio/*,video/*" />
+          <div class="upload-icon">↑</div>
+          <strong>Arraste um arquivo aqui</strong>
+          <span>ou <u>escolha do seu computador</u></span>
+        </label>
+        <div class="file-card" id="file-card" hidden>
+          <div class="file-icon">♪</div>
+          <div class="file-info"><strong id="file-name">reuniao-equipe.mp3</strong><span id="file-meta">Áudio · 24,8 MB</span></div>
+          <button id="remove-file" type="button" aria-label="Remover arquivo">×</button>
+        </div>
+
+        <div class="settings">
+          <label>Idioma
+            <select id="language"><option value="pt">Português</option><option value="auto">Detectar automaticamente</option><option value="en">Inglês</option><option value="es">Espanhol</option></select>
+          </label>
+          <label>Precisão
+            <select id="model"><option>Equilibrada</option><option>Rápida</option><option>Máxima</option></select>
+          </label>
+          <button class="transcribe-button" id="transcribe" type="button" disabled>Transcrever <span>→</span></button>
+        </div>
+      </section>
+
+      <section class="progress-panel" id="progress-panel" hidden aria-live="polite">
+        <div class="workspace-head"><div><span class="step-number">02</span><span class="step-label">Transcrevendo</span></div><p id="progress-label">Preparando áudio…</p></div>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+        <p class="progress-note">O modelo está ouvindo seu arquivo. Isso pode levar alguns instantes.</p>
+      </section>
+
+      <section class="result-panel" id="result-panel" hidden>
+        <div class="result-head"><div><p class="eyebrow">TRANSCRIÇÃO CONCLUÍDA</p><h2>Reunião de produto</h2><p>Português detectado · 6 min 42 s · 97% de confiança</p></div><div class="actions"><button id="copy-button">Copiar</button><button class="download-button">Baixar .txt <span>↓</span></button></div></div>
+        <div class="transcript" id="transcript">
+          <p><time>00:00</time><span>Bom, pessoal, vamos começar. A ideia da reunião de hoje é alinhar os próximos passos do lançamento.</span></p>
+          <p><time>00:14</time><span>O feedback dos primeiros usuários foi muito positivo, principalmente em relação à clareza do fluxo.</span></p>
+          <p><time>00:31</time><span>Para esta semana, precisamos fechar os ajustes de interface e preparar a comunicação de lançamento.</span></p>
+          <p><time>00:49</time><span>Perfeito. Eu organizo os pontos e compartilho uma primeira versão até amanhã de manhã.</span></p>
+        </div>
+      </section>
+
+      <section class="features" id="como-funciona">
+        <article><span>01</span><h3>Privado por natureza</h3><p>Seus arquivos são processados no seu próprio computador. Sem enviar nada para a nuvem.</p></article>
+        <article><span>02</span><h3>Feito para ouvir</h3><p>O Whisper reconhece contexto, diferentes sotaques e pausas para entregar um texto natural.</p></article>
+        <article><span>03</span><h3>Pronto para usar</h3><p>Exporte e compartilhe. Cada trecho vem acompanhado pelo momento exato em que foi dito.</p></article>
+      </section>
+      <footer><span>VOZ / 2026</span><span>Uma ferramenta de transcrição pessoal.</span></footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
